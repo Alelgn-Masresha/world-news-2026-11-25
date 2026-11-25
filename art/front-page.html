@@ -5,78 +5,71 @@
 <title>World news, Wednesday 25 November 2026</title>
 <style>
   :root {
-    --paper: #f3eee3;
-    --ink: #15171c;
-    --muted: #4a4f5a;
-    --red: #b3261e;
-    --conflict: #b3261e;
-    --space: #1f5fa8;
-    --law: #5b3a8c;
-    --trade: #1d7a4a;
-    --health: #b86200;
-    --society: #d9570a;
-    --travel: #0b7285;
+    --paper: #f4efe6;
+    --ink: #16181d;
+    --muted: #4a4f59;
+    --rule: #d6cfc1;
+    --red: #c0262d;
+    --blue: #1f4e8c;
+    --green: #23784a;
+    --orange: #d0640f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 1024px; overflow: hidden; }
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Bahnschrift", "Segoe UI", sans-serif;
-    font-stretch: condensed;
-    padding: 14px 18px 0;
+    background: var(--paper); color: var(--ink);
+    font-family: "Bahnschrift", "Segoe UI", sans-serif; font-stretch: condensed;
+    padding: 10px 12px 0;
   }
 
-  header { text-align: center; padding-bottom: 8px; border-bottom: 5px double var(--ink); }
-  .masthead {
-    font-size: 22px; font-weight: 600; letter-spacing: 6px; color: var(--muted);
-  }
-  .date {
-    font-size: 70px; font-weight: 700; line-height: 1; letter-spacing: 1px; margin-top: 4px;
-  }
-  .date b { color: var(--red); }
+  /* Masthead */
+  .topline { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--muted); }
+  .topline b { color: var(--red); }
+  .date { font-size: 66px; font-weight: 700; line-height: 0.98; text-align: center; letter-spacing: 0.5px; }
+  .date span { color: var(--red); }
+  .masthead { border-bottom: 4px double var(--ink); padding-bottom: 5px; }
 
-  main {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 11px;
-    height: 858px;
-    padding-top: 12px;
-  }
-  .story {
-    background: #fff;
-    border: 1px solid #d5cfc2;
-    display: flex; flex-direction: column;
-    overflow: hidden;
-  }
-  .tag {
-    color: #fff; font-size: 17px; font-weight: 700; letter-spacing: 1.5px;
-    padding: 4px 10px 3px; white-space: nowrap;
-  }
-  .story svg { display: block; width: 100%; height: 120px; }
-  .text { padding: 7px 10px 0; }
-  h2 { font-size: 27px; font-weight: 700; line-height: 1.04; }
-  p { font-size: 17px; line-height: 1.15; color: var(--muted); margin-top: 4px; }
+  /* Status pills: how firmly each story is established */
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 1px 5px; border-radius: 3px; vertical-align: 2px; }
+  .official { background: var(--blue); color: #fff; }
+  .confirmed { background: var(--green); color: #fff; }
+  .report { background: #6b7079; color: #fff; }
+  .claim { background: #fff; color: var(--red); border: 1.5px solid var(--red); padding: 0 4px; }
 
-  .conflict .tag { background: var(--conflict); }
-  .space .tag { background: var(--space); }
-  .law .tag { background: var(--law); }
-  .trade .tag { background: var(--trade); }
-  .health .tag { background: var(--health); }
-  .society .tag { background: var(--society); }
-  .travel .tag { background: var(--travel); }
+  .row1 { display: grid; grid-template-columns: 312px 1fr 1fr; gap: 8px; margin-top: 7px; height: 298px; }
+  .panel { background: #fff; border: 1px solid var(--rule); overflow: hidden; display: flex; flex-direction: column; }
+  .bar { background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; padding: 3px 8px; display: flex; justify-content: space-between; align-items: center; }
+  .bar.red { background: var(--red); }
+  .bar.blue { background: var(--blue); }
+  .lead svg { display: block; width: 100%; height: 146px; }
+  .lead .body { padding: 5px 9px 0; }
+  .lead h1 { font-size: 30px; line-height: 1.0; font-weight: 700; }
+  .lead p { font-size: 14px; line-height: 1.17; color: var(--muted); margin-top: 4px; }
+  .src { font-size: 11px; color: #7a7f88; font-style: italic; margin-top: 3px; }
 
-  footer {
-    font-size: 14px; color: var(--muted); text-align: center; padding-top: 7px; letter-spacing: 0.3px;
-  }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 7px; }
+  .card { background: #fff; border: 1px solid var(--rule); display: flex; height: 114px; overflow: hidden; }
+  .card svg { width: 100px; height: 112px; flex: none; display: block; }
+  .card .body { padding: 5px 7px 0 8px; min-width: 0; }
+  .where { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--red); }
+  .card h2 { font-size: 19px; line-height: 1.02; font-weight: 700; margin-top: 2px; }
+  .card p { font-size: 12.5px; line-height: 1.15; color: var(--muted); margin-top: 3px; }
+
+  .brief { margin-top: 7px; background: #fff; border: 1px solid var(--rule); }
+  .brief .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 4px 9px 3px; }
+  .brief h3 { font-size: 12px; letter-spacing: 1.5px; color: var(--red); border-bottom: 1.5px solid var(--ink); margin-bottom: 1px; }
+  .brief li { list-style: none; font-size: 12.5px; line-height: 1.13; padding: 1.5px 0; border-bottom: 1px dotted #cfc8ba; }
+  .brief li b { color: var(--ink); }
+
+  .datecheck { margin-top: 6px; font-size: 12.5px; line-height: 1.2; color: var(--ink); background: #fbe9e7; border-left: 5px solid var(--red); padding: 4px 8px; }
+  .datecheck b { color: var(--red); letter-spacing: 1px; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <polygon id="star" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309"/>
-    <path id="delta-drone" d="M0,-16 L22,12 L0,5 L-22,12 Z"/>
+    <path id="drone" d="M0,-16 L22,12 L0,5 L-22,12 Z"/>
     <g id="burst">
       <polygon points="0,-16 4,-5 15,-8 7,1 14,11 2,6 -4,16 -6,4 -16,4 -7,-3" fill="#ffb300"/>
       <circle r="5" fill="#fff6d0"/>
@@ -84,320 +77,263 @@
   </defs>
 </svg>
 
-<header>
-  <div class="masthead">THE WORLD IN ONE PICTURE</div>
-  <div class="date">WEDNESDAY <b>25 NOVEMBER</b> 2026</div>
-</header>
+<div class="masthead">
+  <div class="topline"><span>THE WORLD IN ONE PICTURE</span><span><b>28 STORIES</b> · EACH FIRST REPORTED ON THIS DATE · TIMES IN UTC</span></div>
+  <div class="date">WEDNESDAY <span>25 NOVEMBER</span> 2026</div>
+</div>
 
-<main>
+<div class="row1">
 
-  <!-- 1. Shenzhou-24 with Pakistan's first astronaut -->
-  <section class="story space">
-    <div class="tag">SPACE · CHINA / PAKISTAN</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#13244a"/>
-      <g fill="#fff" opacity="0.8">
-        <circle cx="110" cy="14" r="1.4"/><circle cx="196" cy="22" r="1.2"/><circle cx="122" cy="58" r="1"/>
-        <circle cx="185" cy="66" r="1.3"/><circle cx="102" cy="88" r="1"/><circle cx="204" cy="94" r="1.1"/>
+  <!-- The day on the clock: numbered events at their UTC times -->
+  <section class="panel">
+    <div class="bar"><span>THE DAY ON THE CLOCK</span><span>UTC</span></div>
+    <svg viewBox="0 0 312 282" width="312" height="282">
+      <circle cx="156" cy="98" r="78" fill="#fbf8f2" stroke="#16181d" stroke-width="3"/>
+      <g stroke="#16181d" stroke-width="1.5">
+        <line x1="156" y1="22" x2="156" y2="31"/><line x1="232" y1="98" x2="223" y2="98"/>
+        <line x1="156" y1="174" x2="156" y2="165"/><line x1="80" y1="98" x2="89" y2="98"/>
       </g>
-      <!-- smoke -->
-      <g fill="#d9dde6">
-        <circle cx="132" cy="104" r="12"/><circle cx="150" cy="108" r="14"/><circle cx="168" cy="104" r="12"/>
+      <g font-size="13" font-weight="700" fill="#4a4f59" text-anchor="middle">
+        <text x="156" y="44">00</text><text x="210" y="102">06</text><text x="156" y="160">12</text><text x="102" y="102">18</text>
       </g>
-      <!-- flame -->
-      <path d="M140,78 Q150,112 160,78 Z" fill="#ff8a00"/>
-      <path d="M144,78 Q150,100 156,78 Z" fill="#ffe066"/>
-      <!-- boosters -->
-      <path d="M131,46 L135,36 L139,46 L139,78 L131,78 Z" fill="#e8e8e8"/>
-      <path d="M161,46 L165,36 L169,46 L169,78 L161,78 Z" fill="#e8e8e8"/>
-      <!-- core -->
-      <path d="M141,22 L150,4 L159,22 L159,80 L141,80 Z" fill="#fafafa"/>
-      <rect x="141" y="30" width="18" height="5" fill="#c8102e"/>
-      <rect x="141" y="62" width="18" height="4" fill="#c8102e"/>
-      <!-- Pakistan flag -->
-      <g transform="translate(18,24)">
-        <rect width="64" height="42" fill="#01411c"/>
-        <rect width="16" height="42" fill="#fff"/>
-        <circle cx="42" cy="21" r="12" fill="#fff"/>
-        <circle cx="46" cy="18" r="10.5" fill="#01411c"/>
-        <use href="#star" transform="translate(50,16) scale(4.2) rotate(-35)" fill="#fff"/>
+      <text x="156" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#c0262d">25 NOV</text>
+      <text x="156" y="113" text-anchor="middle" font-size="11" font-weight="700" fill="#4a4f59" letter-spacing="1">2026 · UTC</text>
+      <!-- markers -->
+      <g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+        <circle cx="163" cy="21" r="9" fill="#1f4e8c"/><text x="163" y="25">1</text>
+        <circle cx="233" cy="88" r="9" fill="#c0262d"/><text x="233" y="92">2</text>
+        <circle cx="233" cy="110" r="9" fill="#c0262d"/><text x="233" y="114">3</text>
+        <circle cx="252" cy="126" r="9" fill="#6b7079"/><text x="252" y="130">4</text>
+        <circle cx="206" cy="158" r="9" fill="#6b7079"/><text x="206" y="162">5</text>
+        <circle cx="127" cy="170" r="9" fill="#23784a"/><text x="127" y="174">6</text>
       </g>
-      <!-- China flag -->
-      <g transform="translate(218,24)">
-        <rect width="64" height="42" fill="#de2910"/>
-        <use href="#star" transform="translate(12,12) scale(7)" fill="#ffde00"/>
-        <use href="#star" transform="translate(24,5) scale(2.2)" fill="#ffde00"/>
-        <use href="#star" transform="translate(28,10) scale(2.2)" fill="#ffde00"/>
-        <use href="#star" transform="translate(28,17) scale(2.2)" fill="#ffde00"/>
-        <use href="#star" transform="translate(24,22) scale(2.2)" fill="#ffde00"/>
-      </g>
-    </svg>
-    <div class="text">
-      <h2>Shenzhou-24 lifts off with Pakistan's first astronaut</h2>
-      <p>Muhammad Zeeshan Ali heads for China's Tiangong station</p>
-    </div>
-  </section>
-
-  <!-- 2. Saudi Arabia downs Houthi drones over Ras Tanura -->
-  <section class="story conflict">
-    <div class="tag">CONFLICT · SAUDI ARABIA</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f2b46b"/><stop offset="1" stop-color="#fbe3bd"/>
-        </linearGradient>
-      </defs>
-      <rect width="300" height="108" fill="url(#dusk)"/>
-      <rect y="86" width="300" height="22" fill="#d6b06f"/>
-      <!-- storage tanks and a flare stack -->
-      <g fill="#8c8f96">
-        <rect x="40" y="62" width="54" height="26"/><ellipse cx="67" cy="62" rx="27" ry="6" fill="#a5a8ae"/>
-        <rect x="104" y="68" width="42" height="20"/><ellipse cx="125" cy="68" rx="21" ry="5" fill="#a5a8ae"/>
-        <rect x="236" y="40" width="7" height="48"/>
-      </g>
-      <path d="M239,40 Q233,30 239,22 Q245,30 239,40 Z" fill="#ff7a00"/>
-      <!-- interceptor trails -->
-      <path d="M170,88 Q180,50 198,30" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
-      <path d="M180,88 Q200,60 262,22" stroke="#fff" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
-      <use href="#burst" transform="translate(198,28)"/>
-      <use href="#burst" transform="translate(262,20) scale(0.85)"/>
-      <!-- incoming drones -->
-      <use href="#delta-drone" transform="translate(64,26) rotate(125)" fill="#2b2b2b"/>
-      <use href="#delta-drone" transform="translate(126,22) rotate(140) scale(0.85)" fill="#2b2b2b"/>
-    </svg>
-    <div class="text">
-      <h2>Houthi drones downed over Saudi oil hub</h2>
-      <p>Ras Tanura targeted a day after a Riyadh tower was hit</p>
-    </div>
-  </section>
-
-  <!-- 3. Iran says two tankers hit mines in Hormuz -->
-  <section class="story conflict">
-    <div class="tag">CONFLICT · STRAIT OF HORMUZ</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#cfe3ee"/>
-      <!-- smoke plume -->
-      <g fill="#5d6169" opacity="0.85">
-        <circle cx="128" cy="40" r="13"/><circle cx="142" cy="26" r="15"/><circle cx="160" cy="16" r="15"/>
-        <circle cx="182" cy="12" r="13"/>
-      </g>
-      <!-- sea -->
-      <rect y="70" width="300" height="38" fill="#1f6f9c"/>
-      <!-- tanker -->
-      <path d="M30,58 L238,58 L226,80 L44,80 Z" fill="#30343b"/>
-      <path d="M38,72 L232,72 L226,80 L44,80 Z" fill="#a8322d"/>
-      <rect x="44" y="40" width="26" height="18" fill="#eceff1"/>
-      <rect x="50" y="30" width="12" height="10" fill="#eceff1"/>
-      <rect x="64" y="24" width="4" height="16" fill="#30343b"/>
-      <!-- fire -->
-      <path d="M112,58 Q116,36 126,48 Q130,28 140,44 Q146,30 150,58 Z" fill="#ff6a00"/>
-      <path d="M120,58 Q124,46 130,52 Q134,40 140,58 Z" fill="#ffd23f"/>
-      <!-- naval mine -->
-      <g transform="translate(268,78)">
-        <g stroke="#1b1b1b" stroke-width="3">
-          <line x1="0" y1="-17" x2="0" y2="17"/><line x1="-17" y1="0" x2="17" y2="0"/>
-          <line x1="-12" y1="-12" x2="12" y2="12"/><line x1="-12" y1="12" x2="12" y2="-12"/>
+      <!-- legend -->
+      <g font-size="13" fill="#16181d">
+        <g font-weight="700" fill="#16181d">
+          <text x="8" y="196">00:21</text><text x="8" y="211">05:30</text><text x="8" y="226">06:30</text>
+          <text x="8" y="241">06:49</text><text x="8" y="256">09:21</text><text x="8" y="271">13:30</text>
         </g>
-        <circle r="12" fill="#1b1b1b"/>
-      </g>
-      <path d="M0,84 Q15,80 30,84 T60,84 T90,84 T120,84 T150,84 T180,84 T210,84 T240,84" stroke="#9fd0ea" stroke-width="2" fill="none"/>
-    </svg>
-    <div class="text">
-      <h2>Iran says two oil tankers hit mines in Hormuz</h2>
-      <p>Revolutionary Guards' claim; not independently verified</p>
-    </div>
-  </section>
-
-  <!-- 4. Ukrainian drones hit Russian refineries -->
-  <section class="story conflict">
-    <div class="tag">WAR · RUSSIA / UKRAINE</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#262a3d"/>
-      <!-- smoke -->
-      <g fill="#4b4f5e">
-        <circle cx="150" cy="30" r="22"/><circle cx="178" cy="22" r="20"/><circle cx="204" cy="28" r="18"/>
-      </g>
-      <!-- refinery columns -->
-      <g fill="#0e0f14">
-        <rect x="96" y="36" width="12" height="72"/><rect x="114" y="50" width="16" height="58"/>
-        <rect x="190" y="44" width="12" height="64"/><rect x="208" y="58" width="22" height="50"/>
-        <rect x="60" y="78" width="200" height="30"/>
-      </g>
-      <!-- flames -->
-      <path d="M130,80 Q138,40 150,62 Q158,30 170,56 Q178,38 188,80 Z" fill="#ff6a00"/>
-      <path d="M142,80 Q148,58 156,68 Q162,50 172,80 Z" fill="#ffd23f"/>
-      <!-- long-range drone -->
-      <use href="#delta-drone" transform="translate(52,24) rotate(60) scale(1.1)" fill="#c9ced8"/>
-      <g stroke="#c9ced8" stroke-width="1.5" opacity="0.7">
-        <line x1="14" y1="10" x2="34" y2="16"/><line x1="10" y1="20" x2="30" y2="24"/>
-      </g>
-    </svg>
-    <div class="text">
-      <h2>Ukrainian drones set Russian refineries ablaze</h2>
-      <p>Syzran and Kuibyshev plants hit; Putin vows retaliation</p>
-    </div>
-  </section>
-
-  <!-- 5. Huawei convicted -->
-  <section class="story law">
-    <div class="tag">LAW · USA / CHINA</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#ece6f5"/>
-      <!-- courthouse -->
-      <g fill="#7c6a9e">
-        <path d="M180,30 L240,12 L300,30 Z"/>
-        <rect x="184" y="32" width="112" height="6"/>
-        <rect x="190" y="40" width="10" height="52"/><rect x="214" y="40" width="10" height="52"/>
-        <rect x="238" y="40" width="10" height="52"/><rect x="262" y="40" width="10" height="52"/>
-        <rect x="280" y="40" width="10" height="52"/>
-        <rect x="180" y="92" width="120" height="8"/>
-      </g>
-      <!-- gavel -->
-      <g transform="translate(70,58) rotate(-30)">
-        <rect x="-4" y="-2" width="80" height="9" rx="4" fill="#7a4a24"/>
-        <rect x="-26" y="-16" width="28" height="38" rx="5" fill="#5a3418"/>
-        <rect x="-30" y="-10" width="36" height="6" fill="#c8a165"/>
-        <rect x="-30" y="12" width="36" height="6" fill="#c8a165"/>
-      </g>
-      <rect x="20" y="88" width="62" height="12" rx="3" fill="#5a3418"/>
-      <!-- verdict card -->
-      <g transform="translate(112,22)">
-        <rect width="62" height="52" rx="4" fill="#fff" stroke="#5b3a8c" stroke-width="2"/>
-        <text x="31" y="24" text-anchor="middle" font-size="20" font-weight="700" fill="#5b3a8c">10/12</text>
-        <text x="31" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">GUILTY</text>
-      </g>
-    </svg>
-    <div class="text">
-      <h2>US jury convicts Huawei on 10 of 12 counts</h2>
-      <p>Bank fraud and sanctions breaches; Huawei plans appeal</p>
-    </div>
-  </section>
-
-  <!-- 6. US tariffs -->
-  <section class="story trade">
-    <div class="tag">TRADE · USA</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#e3f1e8"/>
-      <rect y="96" width="300" height="12" fill="#9fb8a8"/>
-      <!-- containers -->
-      <g>
-        <rect x="30" y="70" width="78" height="26" fill="#1f5fa8"/>
-        <rect x="110" y="70" width="78" height="26" fill="#c8102e"/>
-        <rect x="70" y="42" width="78" height="26" fill="#e0a100"/>
-        <g stroke="#ffffff55" stroke-width="2">
-          <line x1="42" y1="72" x2="42" y2="94"/><line x1="56" y1="72" x2="56" y2="94"/><line x1="70" y1="72" x2="70" y2="94"/><line x1="84" y1="72" x2="84" y2="94"/><line x1="98" y1="72" x2="98" y2="94"/>
-          <line x1="122" y1="72" x2="122" y2="94"/><line x1="136" y1="72" x2="136" y2="94"/><line x1="150" y1="72" x2="150" y2="94"/><line x1="164" y1="72" x2="164" y2="94"/><line x1="178" y1="72" x2="178" y2="94"/>
-          <line x1="82" y1="44" x2="82" y2="66"/><line x1="96" y1="44" x2="96" y2="66"/><line x1="110" y1="44" x2="110" y2="66"/><line x1="124" y1="44" x2="124" y2="66"/><line x1="138" y1="44" x2="138" y2="66"/>
+        <g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+          <circle cx="50" cy="192" r="6" fill="#1f4e8c"/><text x="50" y="196">1</text>
+          <circle cx="50" cy="207" r="6" fill="#c0262d"/><text x="50" y="211">2</text>
+          <circle cx="50" cy="222" r="6" fill="#c0262d"/><text x="50" y="226">3</text>
+          <circle cx="50" cy="237" r="6" fill="#6b7079"/><text x="50" y="241">4</text>
+          <circle cx="50" cy="252" r="6" fill="#6b7079"/><text x="50" y="256">5</text>
+          <circle cx="50" cy="267" r="6" fill="#23784a"/><text x="50" y="271">6</text>
         </g>
+        <text x="61" y="196">Shenzhou-24 lifts off from Jiuquan</text>
+        <text x="61" y="211">Taiwan's Taiex closes down 4.8%</text>
+        <text x="61" y="226">Kospi −6.2%, Nikkei −2.8% at the close</text>
+        <text x="61" y="241">Benghazi: drone strike deaths reported</text>
+        <text x="61" y="256">Merz: Russia's aims go beyond Ukraine</text>
+        <text x="61" y="271">US: jobless claims 189,000; PCE 3.8%</text>
       </g>
-      <!-- rising tariff arrow -->
-      <circle cx="238" cy="54" r="34" fill="#1d7a4a"/>
-      <text x="238" y="68" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">%</text>
-      <path d="M262,22 L280,4 L298,22 L287,22 L287,40 L273,40 L273,22 Z" fill="#b3261e"/>
     </svg>
-    <div class="text">
-      <h2>US readies new tariffs on China, EU and 14 others</h2>
-      <p>Up to 20% on Chinese goods, WSJ and Politico report</p>
+  </section>
+
+  <!-- Lead A: chip stocks -->
+  <section class="panel lead">
+    <div class="bar red"><span>MARKETS · SEOUL · TAIPEI · TOKYO</span><span class="pill confirmed">CONFIRMED</span></div>
+    <svg viewBox="0 0 336 150" preserveAspectRatio="xMidYMid meet">
+      <rect width="336" height="150" fill="#1b1e26"/>
+      <text x="12" y="20" font-size="12" font-weight="700" fill="#9aa3b2" letter-spacing="1">DAY'S FALL AT THE CLOSE, %</text>
+      <g font-size="13" font-weight="700">
+        <text x="12" y="42" fill="#fff">SK Hynix</text><rect x="92" y="31" width="200" height="14" fill="#e5484d"/><text x="298" y="43" fill="#ff8a8f">−11.1</text>
+        <text x="12" y="62" fill="#fff">Samsung</text><rect x="92" y="51" width="178" height="14" fill="#e5484d"/><text x="276" y="63" fill="#ff8a8f">−9.9</text>
+        <text x="12" y="82" fill="#fff">Kospi</text><rect x="92" y="71" width="111" height="14" fill="#e5484d"/><text x="209" y="83" fill="#ff8a8f">−6.2</text>
+        <text x="12" y="102" fill="#fff">Taiex</text><rect x="92" y="91" width="86" height="14" fill="#e5484d"/><text x="184" y="103" fill="#ff8a8f">−4.8</text>
+        <text x="12" y="122" fill="#fff">TSMC</text><rect x="92" y="111" width="65" height="14" fill="#e5484d"/><text x="163" y="123" fill="#ff8a8f">−3.6</text>
+        <text x="12" y="142" fill="#fff">Nikkei</text><rect x="92" y="131" width="50" height="14" fill="#e5484d"/><text x="148" y="143" fill="#ff8a8f">−2.8</text>
+      </g>
+    </svg>
+    <div class="body">
+      <h1>Asia's chip stocks crash on AI doubts</h1>
+      <p>Kospi's 6.2% drop wipes out Tuesday's gain; Seoul halts program selling for five minutes and readies a market-stabilisation fund.</p>
+      <div class="src">Korea Exchange, Taiwan Stock Exchange · AA, JoongAng Daily</div>
     </div>
   </section>
 
-  <!-- 7. Ebola in DR Congo -->
-  <section class="story health">
-    <div class="tag">HEALTH · DR CONGO</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#fbefdc"/>
-      <!-- virus particle -->
-      <g transform="translate(76,54)" stroke="#a33a12" stroke-width="5" stroke-linecap="round">
-        <line x1="0" y1="-44" x2="0" y2="44"/><line x1="-44" y1="0" x2="44" y2="0"/>
-        <line x1="-31" y1="-31" x2="31" y2="31"/><line x1="-31" y1="31" x2="31" y2="-31"/>
-        <line x1="-17" y1="-41" x2="17" y2="41"/><line x1="-41" y1="-17" x2="41" y2="17"/>
-        <line x1="-41" y1="17" x2="41" y2="-17"/><line x1="-17" y1="41" x2="17" y2="-41"/>
+  <!-- Lead B: Shenzhou-24 -->
+  <section class="panel lead">
+    <div class="bar blue"><span>SPACE · JIUQUAN, CHINA</span><span class="pill official">OFFICIAL</span></div>
+    <svg viewBox="0 0 336 150" preserveAspectRatio="xMidYMid slice">
+      <rect width="336" height="150" fill="#13244a"/>
+      <g fill="#fff" opacity="0.85"><circle cx="120" cy="18" r="1.4"/><circle cx="214" cy="26" r="1.2"/><circle cx="132" cy="80" r="1"/><circle cx="204" cy="92" r="1.3"/><circle cx="110" cy="122" r="1"/><circle cx="226" cy="128" r="1.1"/></g>
+      <g fill="#d9dde6"><circle cx="150" cy="146" r="15"/><circle cx="168" cy="150" r="17"/><circle cx="186" cy="146" r="15"/></g>
+      <path d="M157,110 Q168,150 179,110 Z" fill="#ff8a00"/><path d="M162,110 Q168,134 174,110 Z" fill="#ffe066"/>
+      <path d="M148,66 L152,54 L156,66 L156,110 L148,110 Z" fill="#e8e8e8"/>
+      <path d="M180,66 L184,54 L188,66 L188,110 L180,110 Z" fill="#e8e8e8"/>
+      <path d="M158,34 L168,10 L178,34 L178,112 L158,112 Z" fill="#fafafa"/>
+      <rect x="158" y="44" width="20" height="6" fill="#c8102e"/><rect x="158" y="86" width="20" height="5" fill="#c8102e"/>
+      <g transform="translate(20,34)">
+        <rect width="72" height="48" fill="#01411c"/><rect width="18" height="48" fill="#fff"/>
+        <circle cx="47" cy="24" r="13.5" fill="#fff"/><circle cx="51" cy="21" r="12" fill="#01411c"/>
+        <use href="#star" transform="translate(56,19) scale(4.8) rotate(-35)" fill="#fff"/>
       </g>
-      <g transform="translate(76,54)" fill="#a33a12">
-        <circle cx="0" cy="-44" r="5"/><circle cx="0" cy="44" r="5"/><circle cx="-44" cy="0" r="5"/><circle cx="44" cy="0" r="5"/>
-        <circle cx="-31" cy="-31" r="5"/><circle cx="31" cy="31" r="5"/><circle cx="-31" cy="31" r="5"/><circle cx="31" cy="-31" r="5"/>
-        <circle cx="-17" cy="-41" r="5"/><circle cx="17" cy="41" r="5"/><circle cx="-41" cy="-17" r="5"/><circle cx="41" cy="17" r="5"/>
-        <circle cx="-41" cy="17" r="5"/><circle cx="41" cy="-17" r="5"/><circle cx="-17" cy="41" r="5"/><circle cx="17" cy="-41" r="5"/>
+      <g transform="translate(244,34)">
+        <rect width="72" height="48" fill="#de2910"/>
+        <use href="#star" transform="translate(13,13) scale(7.5)" fill="#ffde00"/>
+        <use href="#star" transform="translate(27,5) scale(2.3)" fill="#ffde00"/><use href="#star" transform="translate(31,11) scale(2.3)" fill="#ffde00"/>
+        <use href="#star" transform="translate(31,18) scale(2.3)" fill="#ffde00"/><use href="#star" transform="translate(27,24) scale(2.3)" fill="#ffde00"/>
       </g>
-      <circle cx="76" cy="54" r="32" fill="#d9661f"/>
-      <g fill="#a33a12"><circle cx="66" cy="44" r="6"/><circle cx="88" cy="58" r="7"/><circle cx="70" cy="68" r="5"/></g>
-      <!-- field hospital tent with red cross -->
-      <path d="M150,96 L196,40 L242,96 Z" fill="#ffffff" stroke="#c9b79c" stroke-width="2"/>
-      <rect x="186" y="66" width="20" height="30" fill="#e9dfcf"/>
-      <rect x="190" y="48" width="12" height="4" fill="#d1201f"/>
-      <rect x="194" y="44" width="4" height="12" fill="#d1201f"/>
-      <!-- case counter -->
-      <g transform="translate(232,18)">
-        <rect width="64" height="44" rx="4" fill="#b86200"/>
-        <text x="32" y="21" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">11,600+</text>
-        <text x="32" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#ffe3bf">CASES</text>
-      </g>
+      <text x="56" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c9d4ea">PAKISTAN</text>
+      <text x="280" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c9d4ea">CHINA</text>
+      <text x="168" y="144" text-anchor="middle" font-size="0">launch</text>
     </svg>
-    <div class="text">
-      <h2>Ebola cases top 11,600 as fighting hits Ituri</h2>
-      <p>WHO: over 5,600 deaths; responders caught in clashes</p>
+    <div class="body">
+      <h1>Shenzhou-24 flies Pakistan's first astronaut</h1>
+      <p>Muhammad Zeeshan Ali, 40, lifts off at 00:21 UTC with two Chinese crewmates, the first foreigner bound for the Tiangong station.</p>
+      <div class="src">China Manned Space Agency · AA, Xinhua</div>
     </div>
   </section>
+</div>
 
-  <!-- 8. UN day against violence towards women -->
-  <section class="story society">
-    <div class="tag">SOCIETY · WORLDWIDE</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ff9a2e"/><stop offset="1" stop-color="#e35d00"/>
-        </linearGradient>
-      </defs>
-      <rect width="300" height="108" fill="url(#orange)"/>
-      <!-- awareness ribbon -->
-      <path fill="#fff4e8" fill-rule="evenodd"
-        d="M150,8 C128,8 122,36 138,58 L114,100 L128,104 L150,72 L172,104 L186,100 L162,58 C178,36 172,8 150,8 Z
-           M150,22 C140,22 136,38 150,54 C164,38 160,22 150,22 Z"/>
-      <!-- linked figures -->
-      <g fill="#7a2e00">
-        <circle cx="40" cy="52" r="9"/><path d="M28,98 L32,66 L48,66 L52,98 Z"/>
-        <circle cx="74" cy="52" r="9"/><path d="M62,98 L66,66 L82,66 L86,98 Z"/>
-        <circle cx="226" cy="52" r="9"/><path d="M214,98 L218,66 L234,66 L238,98 Z"/>
-        <circle cx="260" cy="52" r="9"/><path d="M248,98 L252,66 L268,66 L272,98 Z"/>
-      </g>
-      <g stroke="#7a2e00" stroke-width="4" stroke-linecap="round">
-        <line x1="48" y1="72" x2="66" y2="72"/><line x1="234" y1="72" x2="252" y2="72"/>
-      </g>
+<div class="cards">
+
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#f2c38a"/><rect y="92" width="104" height="26" fill="#d6b06f"/>
+      <g fill="#8c8f96"><rect x="8" y="70" width="38" height="24"/><ellipse cx="27" cy="70" rx="19" ry="5" fill="#a5a8ae"/><rect x="54" y="76" width="30" height="18"/><ellipse cx="69" cy="76" rx="15" ry="4" fill="#a5a8ae"/><rect x="90" y="48" width="5" height="46"/></g>
+      <use href="#burst" transform="translate(70,26)"/><use href="#burst" transform="translate(30,40) scale(0.8)"/>
+      <use href="#drone" transform="translate(44,18) rotate(130) scale(0.6)" fill="#222"/>
     </svg>
-    <div class="text">
-      <h2>UN day to end violence against women opens 16 days of action</h2>
-    </div>
+    <div class="body"><div class="where">RAS TANURA, SAUDI ARABIA <span class="pill official">OFFICIAL</span></div>
+      <h2>Saudis down four drones over oil port</h2>
+      <p>Houthis say they aimed at the refinery; no injuries reported.</p><div class="src">Saudi-led coalition · AA, Globe</div></div>
   </section>
 
-  <!-- 9. US Thanksgiving travel peak -->
-  <section class="story travel">
-    <div class="tag">TRAVEL · USA</div>
-    <svg viewBox="0 0 300 108" preserveAspectRatio="xMidYMid slice">
-      <rect width="300" height="108" fill="#d8eef3"/>
-      <g fill="#fff">
-        <ellipse cx="60" cy="86" rx="40" ry="12"/><ellipse cx="236" cy="90" rx="46" ry="12"/><ellipse cx="200" cy="24" rx="30" ry="8"/>
-      </g>
-      <path d="M10,96 Q90,20 290,30" stroke="#0b7285" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-      <!-- airliner -->
-      <g transform="translate(96,40)">
-        <rect x="0" y="12" width="120" height="18" rx="9" fill="#ffffff" stroke="#0b7285" stroke-width="2"/>
-        <path d="M4,16 L-6,-8 L14,-8 L28,14 Z" fill="#0b7285"/>
-        <path d="M48,24 L84,24 L60,52 L44,52 Z" fill="#0b7285"/>
-        <g fill="#0b7285"><circle cx="36" cy="19" r="2.4"/><circle cx="46" cy="19" r="2.4"/><circle cx="56" cy="19" r="2.4"/><circle cx="66" cy="19" r="2.4"/><circle cx="76" cy="19" r="2.4"/><circle cx="86" cy="19" r="2.4"/><circle cx="96" cy="19" r="2.4"/></g>
-        <path d="M108,15 L118,15 Q122,18 118,22 L108,22 Z" fill="#0b7285"/>
-      </g>
-      <g fill="#0b7285" opacity="0.55">
-        <use href="#delta-drone" transform="translate(34,30) rotate(90) scale(0.45)"/>
-        <use href="#delta-drone" transform="translate(262,64) rotate(90) scale(0.45)"/>
-      </g>
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#cfe3ee"/>
+      <g fill="#5d6169" opacity="0.85"><circle cx="46" cy="40" r="11"/><circle cx="58" cy="28" r="12"/><circle cx="72" cy="20" r="10"/></g>
+      <rect y="78" width="104" height="40" fill="#1f6f9c"/>
+      <path d="M6,66 L92,66 L86,82 L12,82 Z" fill="#30343b"/><path d="M10,76 L90,76 L86,82 L12,82 Z" fill="#a8322d"/>
+      <rect x="12" y="52" width="14" height="14" fill="#eceff1"/>
+      <path d="M40,66 Q44,46 50,56 Q54,40 60,54 Q64,46 66,66 Z" fill="#ff6a00"/>
+      <g transform="translate(88,96)"><g stroke="#111" stroke-width="2.5"><line x1="0" y1="-12" x2="0" y2="12"/><line x1="-12" y1="0" x2="12" y2="0"/><line x1="-8" y1="-8" x2="8" y2="8"/><line x1="-8" y1="8" x2="8" y2="-8"/></g><circle r="8" fill="#111"/></g>
     </svg>
-    <div class="text">
-      <h2>Thanksgiving eve: US braces for busiest air travel in years</h2>
-    </div>
+    <div class="body"><div class="where">STRAIT OF HORMUZ <span class="pill claim">CLAIM</span></div>
+      <h2>Iran says two oil tankers hit mines and burned</h2>
+      <p>Revolutionary Guards' account; not independently verified.</p><div class="src">IRGC Navy via IRIB · AA</div></div>
   </section>
 
-</main>
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#262a3d"/>
+      <g fill="#4b4f5e"><circle cx="48" cy="34" r="15"/><circle cx="66" cy="28" r="13"/></g>
+      <g fill="#0e0f14"><rect x="18" y="52" width="9" height="66"/><rect x="31" y="64" width="12" height="54"/><rect x="74" y="58" width="9" height="60"/><rect x="8" y="94" width="88" height="24"/></g>
+      <path d="M40,94 Q46,58 54,76 Q60,52 68,74 Q74,64 78,94 Z" fill="#ff6a00"/><path d="M50,94 Q54,76 60,82 Q64,72 70,94 Z" fill="#ffd23f"/>
+      <use href="#drone" transform="translate(22,20) rotate(60) scale(0.6)" fill="#c9ced8"/>
+    </svg>
+    <div class="body"><div class="where">SAMARA REGION, RUSSIA <span class="pill report">REPORT</span></div>
+      <h2>Ukrainian drones set two Russian refineries ablaze</h2>
+      <p>Syzran and Kuibyshev plants hit overnight; big fires.</p><div class="src">Monitoring channels · Kyiv Independent, Globe</div></div>
+  </section>
 
-<footer>Events of 25 November 2026 (any time zone) as reported by news agencies · contested claims are attributed</footer>
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#ece6f5"/>
+      <g transform="translate(16,28)"><rect width="42" height="28" fill="#de2910"/><use href="#star" transform="translate(8,8) scale(5.5)" fill="#ffde00"/></g>
+      <g transform="translate(58,78) rotate(-30)"><rect x="-3" y="-3" width="46" height="7" rx="3" fill="#7a4a24"/><rect x="-18" y="-12" width="20" height="28" rx="4" fill="#5a3418"/></g>
+      <rect x="34" y="96" width="50" height="10" rx="3" fill="#5a3418"/>
+      <text x="78" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#5b3a8c">10/12</text>
+    </svg>
+    <div class="body"><div class="where">BEIJING / NEW YORK <span class="pill official">OFFICIAL</span></div>
+      <h2>Beijing condemns US guilty verdict on Huawei</h2>
+      <p>Brooklyn jury convicted it on 10 of 12 counts; Huawei to appeal.</p><div class="src">China's government · AFP, BBC</div></div>
+  </section>
+
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#e8731f"/>
+      <path fill="#fff4e8" fill-rule="evenodd" d="M52,10 C36,10 32,32 44,48 L26,82 L36,86 L52,60 L68,86 L78,82 L60,48 C72,32 68,10 52,10 Z M52,21 C45,21 42,33 52,45 C62,33 59,21 52,21 Z"/>
+      <text x="52" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">47,000</text>
+    </svg>
+    <div class="body"><div class="where">UNITED NATIONS · GLOBAL <span class="pill official">OFFICIAL</span></div>
+      <h2>UN: five women an hour killed by partner or kin</h2>
+      <p>47,000 in 2025, says a brief for the day against violence on women.</p><div class="src">UNODC, UN Women · Al Jazeera</div></div>
+  </section>
+
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#dfeaf6"/>
+      <rect x="28" y="14" width="48" height="90" rx="8" fill="#22303f"/><rect x="33" y="24" width="38" height="68" fill="#9fc4e8"/>
+      <path d="M52,36 L68,42 L68,58 Q68,72 52,80 Q36,72 36,58 L36,42 Z" fill="#1f4e8c" stroke="#fff" stroke-width="2"/>
+      <path d="M45,58 L50,64 L60,50" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="body"><div class="where">CANBERRA, AUSTRALIA <span class="pill official">OFFICIAL</span></div>
+      <h2>Australia passes online "duty of care" law</h2>
+      <p>Platforms face fines of up to 5% of global revenue.</p><div class="src">Australian Senate · Globe, explainx</div></div>
+  </section>
+
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#d6e7ef"/><rect y="74" width="104" height="44" fill="#2c6e8f"/>
+      <path d="M10,62 L90,62 L82,80 L18,80 Z" fill="#4a5058"/><rect x="58" y="44" width="20" height="18" fill="#eceff1"/>
+      <use href="#burst" transform="translate(38,56) scale(1.1)"/>
+      <use href="#drone" transform="translate(24,22) rotate(120) scale(0.6)" fill="#222"/>
+    </svg>
+    <div class="body"><div class="where">BENGHAZI, LIBYA <span class="pill report">REPORT</span></div>
+      <h2>Drone hits Russian ship, killing 2 Libyans</h2>
+      <p>Libya's army threatens reprisals over the Ukrainian attack.</p><div class="src">Libyan military · Daily Digest</div></div>
+  </section>
+
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#e3f1e8"/>
+      <g fill="#23784a"><rect x="14" y="70" width="14" height="34"/><rect x="34" y="58" width="14" height="46"/><rect x="54" y="78" width="14" height="26"/><rect x="74" y="50" width="14" height="54"/></g>
+      <text x="52" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#16181d">189k</text>
+    </svg>
+    <div class="body"><div class="where">WASHINGTON, USA <span class="pill official">OFFICIAL</span></div>
+      <h2>US jobless claims fall to 189,000</h2>
+      <p>Fed's preferred price gauge, PCE, up 3.8% on a year in October.</p><div class="src">US Labor &amp; Commerce depts · AA</div></div>
+  </section>
+
+  <section class="card">
+    <svg viewBox="0 0 104 118">
+      <rect width="104" height="118" fill="#e6eef0"/>
+      <rect x="20" y="18" width="64" height="80" rx="12" fill="#3aa65a"/><rect x="28" y="28" width="48" height="30" rx="4" fill="#cfe9f5"/>
+      <circle cx="36" cy="76" r="5" fill="#ffe680"/><circle cx="68" cy="76" r="5" fill="#ffe680"/>
+      <rect x="14" y="98" width="76" height="6" fill="#555"/>
+      <circle cx="80" cy="24" r="14" fill="#fff" stroke="#23784a" stroke-width="3"/><path d="M73,24 L78,30 L87,18" stroke="#23784a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="body"><div class="where">SEOUL, SOUTH KOREA <span class="pill confirmed">CONFIRMED</span></div>
+      <h2>Last-minute wage deal averts Seoul subway strike</h2>
+      <p>Lines 1 to 8 run as normal after overnight talks.</p><div class="src">Seoul Metro and union · SBS</div></div>
+  </section>
+</div>
+
+<section class="brief">
+  <div class="bar"><span>ALSO ON 25 NOVEMBER · 17 MORE, BY REGION</span><span>place: story</span></div>
+  <div class="cols">
+    <ul><h3>ASIA-PACIFIC</h3>
+      <li><b>Tokyo:</b> Advantest −14%, Tokyo Electron −13% by midday</li>
+      <li><b>Hong Kong:</b> Hua Hong −13.7%; Xiaomi +4.1% on results</li>
+      <li><b>Canberra:</b> Australia apologises to LGBTQ military veterans</li>
+    </ul>
+    <ul><h3>MIDDLE EAST</h3>
+      <li><b>Geneva:</b> UN rights chief warns of "systematic" atrocity crimes in occupied Palestinian territory</li>
+      <li><b>Gaza:</b> storm threatens 1.76m people in tents</li>
+      <li><b>Gaza:</b> power back at a desalination plant</li>
+      <li><b>The Hague:</b> Amnesty asks ICC to examine Israel's role in preventing births</li>
+    </ul>
+    <ul><h3>EUROPE</h3>
+      <li><b>Berlin:</b> Merz says Russia's aims go beyond Ukraine</li>
+      <li><b>Moscow:</b> US drops plan to woo Russia with deals</li>
+      <li><b>Brussels:</b> EU eyes €50bn stakes in AI, quantum</li>
+      <li><b>Vilnius:</b> five held over Russian media work</li>
+      <li><b>London:</b> Met Police "still institutionally racist"</li>
+      <li><b>Manchester:</b> Sterling gets suspended sentence</li>
+    </ul>
+    <ul><h3>AFRICA · AMERICAS</h3>
+      <li><b>Pretoria:</b> court voids report that raised a Ramaphosa impeachment threat</li>
+      <li><b>Khartoum:</b> Sudan rejects Ethiopia's offer to host peace talks</li>
+      <li><b>Washington:</b> tariffs readied on China, EU, 14 others (WSJ)</li>
+      <li><b>New York:</b> NBA unveils $11bn arena plan for Europe</li>
+    </ul>
+  </div>
+</section>
+
+<div class="datecheck"><b>ONLY 25 NOV:</b> every item broke on Wednesday 25 Nov 2026 in some time zone. Left out as older news: the Huawei verdict itself and the Riyadh tower strike (24 Nov), Nvidia's CEO reinstated (23 Nov).</div>
 </body>
 </html>
